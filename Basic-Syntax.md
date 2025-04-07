@@ -1,8 +1,6 @@
-## Toplevel
+# Toplevel
 
 MaML files consist of a series of toplevel declarations, as if you were entering them in the command-line. These can be module definitions, type definitions, let statements, infix statements, etc.
-
-### Example
 
 ```ocaml
 type 'a my_type = A of 'a * 'a | B of bool
@@ -12,7 +10,7 @@ let func x = x + 5
 let _ = print (func 2)
 ```
 
-## Whitespace
+# Whitespace
 
 ML languages are whitespace agnostic. This means you can split expressions into multiple lines in any way you see fit.
 
@@ -24,11 +22,11 @@ let y =
   + 5
 (* These two expressions are syntactically identical*)
 ```
-## Expressions
+# Expressions
 
 Like other ML languages, MaML is an expression based language, meaning everything returns a value. An expression can be a primitive such as `int`, `bool`, and `string`, an if statement, a let declaration, and many, many more.
 
-## Builtin types
+# Builtin types
 
 The builtin primitive types in MaML are `int`, `float`, `char`, `string`, `bool`, and `unit`. All `int`s are 64-bit, and functionally equivalent to `long`s in Java. Unit literals are represented by the literal `()`.
 
@@ -36,11 +34,9 @@ The builtin primitive types in MaML are `int`, `float`, `char`, `string`, `bool`
 
 MaML does *not* have operator overloading, meaning the `+` operator only works on integers. To do arithmetic on floats, use `+.`, `-.`, `*.`, and `/.` instead.
 
-## Let expressions
+# Let expressions
 
 There are two main types of let statements: toplevel lets, and local lets. Toplevel lets have the syntax `let <iden> = <expr>` while local lets have the syntax `let <iden> = <expr> in <expr>`.
-
-### Example
 
 ```ocaml
 let main =
@@ -49,11 +45,9 @@ let main =
   print (x + y) (* prints 5 *)
 ```
 
-## Functions
+# Functions
 
 Functions can be declared as either anonymous functions using the `fun` keyword, or in let statements. Functions are *first class citizens*, meaning they can be passed as arguments into other functions or stored in variables. To apply values to functions, simply write the arguments right after the function name.
-
-### Example
 
 ```ocaml
 let add_two x y = x + y
@@ -71,21 +65,17 @@ In ML-like languages, functions are *curried*. This means that the function `fun
 
 In MaML, expressions are evaluated as soon as they're defined and declared. This means function arguments are evaluated before the function itself is called.
 
-## Conditionals
+# Conditionals
 
 If statements follow the syntax `if <expr> then <expr> else <expr>`. The first conditional must be a boolean, and each branch must have the same type.
-
-### Example
 
 ```ocaml
 let main x = if x < 0 then 2 + 3 else 4 + 5
 ```
 
-## Recursion
+# Recursion
 
 Recursion is a core part of ML languages, and thus is also present in MaML. For a function to be recursive, it must be declared as such with the `rec` keyword.
-
-### Example
 
 ```ocaml
 
@@ -96,14 +86,15 @@ let rec factorial n =
 let _ = factorial 5 (* evaluates to 120 *)
 ```
 
-## Tuples
+# Tuples
 
 MaML supports N-Tuples. Their types are denoted using `*` to separate each type in the tuple.
 
-### Example
+```ocaml
 let x = ("a", true, 5) (* type string * bool * int *)
+```
 
-## Algebraic Data Types (ADTs)
+# Algebraic Data Types (ADTs)
 
 Algebraic data types can be declared using the `type` keyword. Like in other ML languages, they can carry data, and behave similar to enumerated types / enums in other languages in the sense that you declare all "variants" of the type.
 
@@ -122,7 +113,7 @@ let a = Some 5 (* has type int option *)
 let b = None (* has type 'a option *)
 ```
 
-## Pattern matching
+# Pattern matching
 
 In order to destruct ADTs, you have to use pattern matching, using the `match <expr> with ... end` syntax.
 
@@ -141,7 +132,7 @@ let _ = get_or_default None "meow" (* "meow" *)
 
 Read the page on patterns for more information.
 
-## Custom infix functions
+# Custom infix functions
 
 Like in Standard ML, you can define custom infix functions with the `infix` keyword, followed by its precedence level, and the function. Infix functions *must* take two inputs.
 
