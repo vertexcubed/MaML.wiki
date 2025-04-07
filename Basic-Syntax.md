@@ -26,7 +26,7 @@ let y =
 
 Like other ML languages, MaML is an expression based language, meaning everything returns a value. An expression can be a primitive such as `int`, `bool`, and `string`, an if statement, a let declaration, and many, many more.
 
-# Builtin types
+# Builtin Types
 
 The builtin primitive types in MaML are `int`, `float`, `char`, `string`, `bool`, and `unit`. All `int`s are 64-bit, and functionally equivalent to `long`s in Java. Unit literals are represented by the literal `()`.
 
@@ -34,7 +34,7 @@ The builtin primitive types in MaML are `int`, `float`, `char`, `string`, `bool`
 
 MaML does *not* have operator overloading, meaning the `+` operator only works on integers. To do arithmetic on floats, use `+.`, `-.`, `*.`, and `/.` instead.
 
-# Let expressions
+# Let Expressions
 
 There are two main types of let statements: toplevel lets, and local lets. Toplevel lets have the syntax `let <iden> = <expr>` while local lets have the syntax `let <iden> = <expr> in <expr>`.
 
@@ -57,11 +57,11 @@ let _ = add_two 5 7
 let _ = anon 12
 ```
 
-### Function currying
+### Function Currying
 
 In ML-like languages, functions are *curried*. This means that the function `fun x y z -> ...` is equivalent to `fun x -> fun y -> fun z -> ...`. This allows for functions to be partially applied, among other features.
 
-### Eager evaluation
+### Eager Evaluation
 
 In MaML, expressions are evaluated as soon as they're defined and declared. This means function arguments are evaluated before the function itself is called.
 
@@ -102,7 +102,7 @@ Algebraic data types can be declared using the `type` keyword. Like in other ML 
 type my_type = A | B of int | C of int -> bool
 ```
 
-### Polymorphic types
+### Polymorphic Types
 
 ADTs can be made polymorphic, meaning they can carry generic types.
 
@@ -113,7 +113,7 @@ let a = Some 5 (* has type int option *)
 let b = None (* has type 'a option *)
 ```
 
-# Pattern matching
+# Pattern Matching
 
 In order to destruct ADTs, you have to use pattern matching, using the `match <expr> with ... end` syntax.
 
@@ -132,7 +132,7 @@ let _ = get_or_default None "meow" (* "meow" *)
 
 Read the page on patterns for more information.
 
-# Custom infix functions
+# Custom Infix Functions
 
 Like in Standard ML, you can define custom infix functions with the `infix` keyword, followed by its precedence level, and the function. Infix functions *must* take two inputs.
 
